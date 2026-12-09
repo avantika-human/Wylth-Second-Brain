@@ -45,3 +45,13 @@ Keep it terse. Future-you will thank present-you for capturing the *why*, not ju
 **Decision:** Adapt Herk-2's grill-me skill for the student kit and ship matching Claude/Codex packages. Save every answer to brainstorms/, preserve resumable Q&A history, and update canonical context only with confirmed facts during requested context-building sessions.
 
 **Why:** Onboarding is an initial snapshot. Ongoing interviews capture changing priorities, decisions, and preferences while keeping tentative ideas distinct from current business facts.
+
+## 2026-12-08 - Initialize Wylth company knowledge base
+
+**Decision:** Run `/onboard` against the Wylth Company Intake and create the seven-category `knowledge/` structure with one canonical file per category, an index, evidence labels, source dates, and a consolidated open-questions file.
+
+**Why:** Establish a source-aware foundation for Wylth research and content without a personal interview. Evidence labels keep Wylth-published claims, industry-sourced facts, hypotheses, and unverified items distinct.
+
+**Alternatives considered:** Reusing the personal onboarding template (rejected: this is a company knowledge base). Deferring source/provenance labelling (rejected: risks presenting claims as verified).
+
+**Owner:** Wylth content operator.

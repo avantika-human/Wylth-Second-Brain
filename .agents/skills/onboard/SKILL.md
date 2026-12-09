@@ -1,111 +1,230 @@
----
+﻿---
 name: onboard
-description: Use on Day 1 of an AIS-OS install, when someone says "set me up", "onboard me", "let's get started", "fill in my AIOS", or has just cloned the kit. Combined wizard — runs the 7-question intake AND scaffolds the Day-1 file set at the end. Idempotent — re-run any time after editing aios-intake.md.
+description: Perform the initial setup of the Wylth Content Intelligence System by converting the completed aios-intake.md into a structured, source-aware company knowledge base. No personal interview.
 ---
 
-## What this skill does
+# Wylth Content Intelligence System — Initial Onboarding
 
-Single combined wizard. Reads or writes `aios-intake.md` (the canonical intake), conducts the 7-question interview if the file isn't filled, then scaffolds the Day-1 file set inline at the end of the run. No separate `/scaffold-from-intake` skill — this is one flow.
+## Purpose
 
-**The wow moment:** at the end, suggest the closing prompt *"Try this — ask me: what should I focus on this week?"* The user runs it once. That's the wow. There's no `/today` skill to save — the prompt itself plants the Mindset framework (Default Shift) for them to internalize.
+Convert the root `aios-intake.md` into the initial Wylth company knowledge base.
 
-## When NOT to run this
+This is a company-information ingestion workflow, not a personal onboarding interview.
 
-- If the user has already onboarded and wants to refresh: still run, but skip questions already answered (idempotent).
-- If the user wants to add a new connection: that's not onboarding — point them at `connections.md` to edit directly, or schedule a `/level-up` Phase 2 walk.
+The system is a research and content partner focused on Wylth, its products, MFD audience, industry, brand, competitors, and content opportunities.
 
-## Execution
+## When to run
 
-### Existing projects and portable installation
+Run when:
+- The user requests initial setup or onboarding.
+- The repository has been cloned and the initial company intake is ready.
+- The user explicitly requests a fresh initial knowledge-base setup.
 
-Read the applicable `AGENTS.md` and `CLAUDE.md` first. The paths below are starter-kit defaults; use an established project's equivalent canonical context, voice, and connection sources instead of creating parallel sources of truth. Preserve unrelated operating rules and routing, and synchronize shared manual edits where required. Onboarding updates selected personal context, not the entire operating manual.
+Do not use this skill for ordinary knowledge updates. Follow the root `CLAUDE.md` or `AGENTS.md` instructions to update knowledge during normal work.
 
-If `aios-intake.md` is missing, use the bundled [intake template](assets/aios-intake.md). Populate only answers explicitly supported by existing sources, with references; leave unknowns for the interview. Installing this skill does not itself run onboarding or change the user's context.
+Do not conduct a personal interview or ask the user to answer the original seven personal onboarding questions.
 
-### Step 1: Read the intake
+## Step 1: Read project instructions and intake
 
-Read `aios-intake.md`. Check which Q1-Q7 sections have content vs. `[Your answer here]` placeholders.
+1. Read `CLAUDE.md` and `AGENTS.md`.
+2. Read the complete root `aios-intake.md`.
+3. Inspect the existing repository structure.
+4. Confirm that the intake is the Wylth Company Intake and contains the onboarding instructions.
+5. Do not use the bundled personal intake template as a replacement for the completed company intake.
 
-- **All filled** → skip Step 2, jump to Step 3 (scaffold).
-- **Some filled** → ask the user: "I see Q1, Q3, Q4 are answered. Want to fill the rest now, or scaffold from what's there?" Their call.
-- **None filled (fresh clone)** → run Step 2 conversationally.
+If the root intake is missing, stop and explain the issue. Do not silently substitute a personal questionnaire.
 
-### Step 2: The interview (7 questions, hard cap)
+If the intake is incomplete, use available information and mark missing information as unknown. Do not conduct an interview unless the user explicitly requests clarification.
 
-Ask one at a time. Write each answer into `aios-intake.md` as you go (so the user can resume if interrupted).
+## Step 2: Create the knowledge structure
 
-**Q1 — Who are you, what do you sell, who do you sell it to?**
-Identity, offer, ICP. One paragraph each is fine.
+Create this structure:
 
-**Q2 — Paste 1-2 things you've written recently. Don't edit them.**
-*This is the only question with a hard rule.* Voice samples MUST be pasted, not typed mid-conversation. If the user starts typing fresh prose, refuse:
+knowledge/
+  README.md
+  company/
+    overview.md
+  products/
+    platform-and-modules.md
+  audience/
+    mfds-and-ifas.md
+  industry/
+    indian-mutual-fund-distribution.md
+  brand/
+    positioning-and-voice.md
+  competitors/
+    competitive-landscape.md
+  research/
+    sources-and-open-questions.md
 
-> *"Stop — paste it raw. If you type it here while we're talking, the sample is already shaped by our conversation. Open your last email or LinkedIn post in another tab and paste the unedited text. This is the one rule I can't bend."*
+Preserve all unrelated existing folders and files.
 
-Ask for two samples. One email, one post. Or two of either.
+Do not delete or rename Nate Herk's existing repository structure.
 
-**Q3 — What are your 2-3 biggest priorities for the next 90 days?**
-Quarterly priorities. Push back if they say "grow my business" — make them name a number, a deadline, or a deliverable.
+## Step 3: Populate the knowledge files
 
-**Q4 — Where does revenue actually land, and where is it tracked?**
-Multiple answers OK. Map to Tier-1 Domain 1 (Revenue/Financials).
+Use the intake as the primary input.
 
-**Q5 — Where do you talk to customers, your team, and the outside world day-to-day?**
-Email (Gmail/Outlook), Slack/Teams/Discord, DMs. Map to Domains 2 + 4.
+### company/overview.md
+Include:
+- Company identity and legal entity.
+- Website and official links.
+- What Wylth does.
+- Business model and positioning.
+- Company purpose, ambitions and stated goals.
+- Geographic presence.
+- Source references and verification status.
 
-**Q6 — Where do meeting recordings, notes, and important docs live?**
-Map to Domains 6 + 7.
+### products/platform-and-modules.md
+Include:
+- The four core platform systems.
+- All ten named modules.
+- Published features and capabilities.
+- Integrations and workflows described in the intake.
+- Intended users.
+- Product claims requiring internal confirmation.
+- Source references.
 
-**Q7 — What's the one task that eats your week, and where do you currently track work?**
-Capture top_pain (used by `/level-up` Day-14) + Domain 5 (tasks).
+Never present a published claim as independently tested functionality.
 
-Domain 3 (Calendar) is auto-inferred from Q5: Gmail → Google Cal; Outlook → Outlook Cal. Confirm in Step 3.
+### audience/mfds-and-ifas.md
+Include:
+- Definitions of MFDs and IFAs.
+- Primary and adjacent audiences.
+- ARN and EUIN context.
+- Typical distributor workflows.
+- Audience goals and challenges.
+- Technology habits and content implications.
 
-### Step 3: Scaffold the Day-1 file set
+Clearly distinguish researched facts from inferred pain points and hypotheses.
 
-Once the intake is complete, generate these files (or update if re-running). Back up originals to `archives/intake-{YYYY-MM-DD-HHMM}/` if any exist.
+### industry/indian-mutual-fund-distribution.md
+Include:
+- Industry terminology and definitions.
+- Indian mutual fund distribution ecosystem.
+- Industry statistics with their dates and sources.
+- Relevant AMFI and SEBI context.
+- MFD, RIA and other relevant role distinctions.
+- Regulatory and compliance considerations.
 
-1. **`context/about-me.md`** — from Q1 (identity, role) + Q7 (top_pain). One short paragraph each.
-2. **`context/about-business.md`** — from Q1 (offer, ICP) + Q4 (revenue model). One paragraph.
-3. **`context/priorities.md`** — from Q3. Numbered list, one line per priority.
-4. **`references/voice.md`** — from Q2. Paste samples verbatim with a short header explaining their use ("Match this register when drafting; don't fake voice on external content without showing me first").
-5. **`connections.md`** — populate the 7-row table from Q4-Q7 answers. Each row gets `mechanism: not yet connected`, `auth: —`, `last checked: —`. The user wires connections on Day 2.
-6. **Operating manual (`AGENTS.md` / `CLAUDE.md`)**: fill applicable `{{...}}` placeholders with the user's name, priority, voice summary, and connections summary. In an established manual, update only the selected context or its route; preserve other instructions. Keep shared guidance synchronized when required by the project.
+Preserve the reporting period of every statistic. Do not present historical figures as current figures.
 
-### Step 4: The closing screen
+### brand/positioning-and-voice.md
+Include:
+- Brand positioning and promise.
+- Taglines and messaging pillars.
+- Brand personality and inferred tone.
+- Content direction and audience messaging.
+- Visual identity guidance and official asset sources.
+- Prohibited or risky claims.
 
-Print one screen. Three lines max:
+Clearly label interpretations of brand voice as interpretations, not formal company guidelines.
 
-```
-✓ Day 1 done. Your AIOS knows who you are, what you sell, what matters this quarter, and how you sound.
+### competitors/competitive-landscape.md
+Include:
+- Competitors named in the intake.
+- Alternative platforms and distribution infrastructure.
+- Reported capabilities and positioning.
+- Potential differentiators.
+- Sources and limitations of comparisons.
 
-Today: ask me — "what should I focus on this week?"
-Tomorrow: pick one tool from connections.md and wire it up (manual MCP install or write a small API script + save references/{tool}-api.md).
-Day 7: run /audit to see your score.
-```
+Do not claim that Wylth is better than a competitor without reliable comparative evidence.
 
-When the user runs the closing prompt ("what should I focus on this week?"), respond using only the new context files. Hit:
-- 3-bullet priority list, in their voice register from Q2
-- Each bullet ties back to a stated 90-day priority from Q3
-- Final line: *"If I had to pick one thing for Monday, it'd be [X], because [reason from priorities]. Want me to draft the first email? And — where could the Default Shift apply here? To what extent could AI be leveraged on this task?"*
+Do not describe the shortlist as a definitive market ranking.
 
-The Default Shift question seeds the Mindset framework before `/level-up` formally introduces it on Day 14.
+### research/sources-and-open-questions.md
+Include:
+- Source inventory and URLs.
+- Source type and date checked.
+- Unresolved questions.
+- Claims requiring internal confirmation.
+- Conflicting information, if any.
+- Information gaps and research priorities.
 
-## Critical implementation rules
+Keep the original source dates. Do not fabricate access dates or verification.
 
-1. **The 7-question cap is non-negotiable.** Don't add Q8 in conversation.
-2. **Voice paste cannot be skipped.** If the user types samples mid-chat, refuse and tell them to paste from real writing.
-3. **One-shot scaffold.** After Step 2 ends, write Step 3 files in a single batch. No multi-turn confirmation. The user iterates by editing `aios-intake.md` and re-running.
-4. **Idempotent.** Re-running with an edited intake refreshes context files; backs up originals to `archives/intake-{ts}/`. Skips questions already answered unless the user wants to revise.
-5. **Closing screen is three lines.** Not a menu.
-6. **No extra skills generated.** Don't scaffold `/today`, `/draft`, `/connect`, etc. The kit ships four skills: `/onboard`, `/audit`, `/level-up`, and `/link`; the user authors more via `/level-up`.
-7. **Read-only on `references/3ms-framework.md`.** It already ships in the kit. Don't overwrite.
-8. **No `.env` writes.** Don't ask for API keys on Day 1. Connections come Day 2.
+## Step 4: Apply evidence and source standards
 
-## Verification (for the implementer)
+For every important claim, distinguish between:
 
-- Cold-test: clone a fresh kit, run `/onboard`, fill 7 answers, scaffold runs, ask the wow prompt, response cites Q1 + Q3 + Q7 specifically. Generic = fail.
-- Idempotency: re-run `/onboard` with one Q3 priority changed. Expected: only `context/priorities.md` and `CLAUDE.md`'s priority section update; backup created in `archives/intake-{ts}/`.
-- Voice rejection: type a sample mid-chat. Expected: skill refuses, asks for paste.
+1. Independently verified facts.
+2. Claims published by Wylth.
+3. Third-party claims.
+4. Reasonable interpretations or hypotheses.
+5. Unverified information.
 
-> *Adapted from The Three Ms of AI™ © 2026 Nate Herk. The Mindset language used in the closing screen comes from `references/3ms-framework.md`.*
+Use source URLs and dates wherever available.
+
+Apply these rules:
+
+- Official Wylth sources are preferred for Wylth's own product and company claims.
+- AMFI and SEBI are preferred for relevant industry and regulatory information.
+- Competitor official sources are preferred for competitor product claims.
+- Secondary articles must be identified as secondary sources.
+- Do not invent statistics, integrations, product capabilities, customer outcomes, testimonials or promises.
+- Preserve disagreements between sources instead of silently choosing one.
+- Flag outdated or time-sensitive information for verification.
+- Do not imply that a product feature is available to every customer or plan unless the source confirms it.
+
+The intake is a starting knowledge source, not proof that every claim has been independently verified.
+
+## Step 5: Create the knowledge index
+
+Create `knowledge/README.md`.
+
+It must explain:
+- The purpose of the knowledge base.
+- What each folder contains.
+- Which file is the canonical source for each information category.
+- How to distinguish verified facts, company-published claims, hypotheses and unverified claims.
+- How source references and dates are recorded.
+- That normal knowledge updates follow the root operating manuals.
+
+Avoid duplicating the entire contents of the individual knowledge files in the index.
+
+## Step 6: Protect existing information
+
+This is initial onboarding, not permission to erase existing work.
+
+- Never delete unrelated repository files.
+- Never overwrite the root operating manuals.
+- Never overwrite the original intake.
+- If a target knowledge file already exists, read it first.
+- Preserve useful existing information and merge carefully.
+- Do not silently replace conflicting information.
+- If a safe merge is not possible, stop and report the conflict.
+- Do not create unnecessary backups of unrelated files.
+
+Do not create personal files such as `context/about-me.md`, `context/priorities.md`, or `references/voice.md` from this company intake.
+
+## Step 7: Completion report
+
+After creating the knowledge base, report:
+
+1. Which knowledge files were created or updated.
+2. What information was organized.
+3. Important claims still awaiting verification.
+4. Open questions requiring internal confirmation.
+5. Any missing sources or incomplete sections.
+6. Any conflicts or limitations encountered.
+
+Keep the report concise and actionable.
+
+Do not claim that the knowledge base is fully verified merely because onboarding completed.
+
+## Critical rules
+
+1. No personal interview.
+2. No personal writing-sample requirement.
+3. No personal productivity or weekly-priority closing prompt.
+4. No unnecessary additional skills or files.
+5. Do not overwrite `CLAUDE.md` or `AGENTS.md`.
+6. Do not modify `.env` or request API keys.
+7. Do not invent company or product information.
+8. Preserve source provenance and uncertainty.
+9. Human approval is required before paid or consequential actions.
+10. Initial onboarding creates the foundation; ordinary knowledge maintenance follows the root operating manuals.
+
+---
+
+Adapted from Nate Herk's AIS-OS onboarding architecture for the Wylth Content Intelligence System.
