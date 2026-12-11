@@ -1,5 +1,6 @@
 # Wylth AI Implementation Intern Assignment — Prompt Log
 
+
 ## 1. Second Brain — Project Setup
 
 ### Prompt 1: Understand and adapt the AIS-OS architecture
@@ -74,6 +75,8 @@ Do not portray Wylth as a mutual fund distributor competing with its customers. 
 
 ## 3. Reel Strategy and Script Development
 
+**Target reel duration: 35 seconds**
+
 ### Prompt 8: Develop the reel concept
 
 Create a 30–45 second reel showing how Wylth can improve the working experience of a mutual fund distributor.
@@ -107,31 +110,81 @@ Ensure that all product claims are supported by verified Wylth information.
 
 ## 4. Visual and Video Generation
 
-### Prompt 11: Generate individual scene visuals
+**Tool used: Google Flow**
 
-Create visuals for the reel based on the approved storyboard.
+Google Flow was used to generate the photorealistic cinematic video scenes for the reel. The visual direction follows a progression from a stressful distributor workday to a calmer, more organised environment and meaningful client interaction.
 
-Maintain consistency in the distributor's appearance, environment, and overall visual style across scenes.
+The five prompts below are the actual prompts used for video generation.
 
-Use realistic, professional-looking settings and natural human expressions. Avoid visuals that make the distributor appear unnecessarily exaggerated or caricatured.
+### Prompt 11: Establishing Shot — The Overwhelming Workspace
 
-### Prompt 12: Show the distributor's challenges
+**Objective:** Establish the distributor's stressful work environment through visual storytelling.
 
-Generate a realistic scene showing a mutual fund distributor dealing with a demanding workday.
+**Prompt:**
 
-The visual should communicate the pressure of managing multiple responsibilities, client interactions, and administrative work.
+```text
+A cinematic, photorealistic vertical video of a busy Indian financial advisor's desk early in the morning. A smartphone lies face-up on the desk, vibrating repeatedly as notification lights flash. Printed financial reports, client files, sticky notes and paperwork are scattered across the desk, creating a sense of mounting pressure. A wall clock is visible in the background. The camera slowly pulls back, revealing the overwhelming workspace. Cold, desaturated teal-grey colour grading, realistic Indian office environment, dramatic practical lighting, shallow depth of field, subtle handheld camera movement, tense atmosphere.
 
-Keep the scene grounded and relatable rather than overly dramatic.
+No readable text, no logos, no brand names, no visible personal information, no distorted hands or extra fingers.
+```
 
-### Prompt 13: Show the transition to Wylth
+### Prompt 12: The Distributor Under Pressure
 
-Create visuals that communicate a shift from a fragmented, demanding workflow to a more organized distributor experience.
+**Objective:** Introduce the human subject and communicate the emotional impact of managing multiple responsibilities.
 
-Use the Wylth platform's verified branding and product information where appropriate.
+**Prompt:**
 
-The visuals should reinforce the idea that Wylth provides technology to distributors rather than replacing them.
+```text
+Vertical 9:16 photorealistic cinematic scene inside a busy Indian financial advisor's office. A visibly exhausted Indian male financial advisor in his early 30s sits at a desk buried under financial reports, client folders, sticky notes and paperwork. His phone keeps vibrating with incoming notifications. He looks stressed and overwhelmed, rubs his forehead with one hand, glances anxiously between multiple computer screens, then drops his head into his hands for a moment. Papers and files crowd the desk. The camera slowly pushes towards him, emphasising his exhaustion and mounting pressure. Cold desaturated teal-grey colour grading, dramatic practical office lighting, tense cinematic atmosphere, realistic human expressions and natural movements.
 
-### Prompt 14: Review the final reel
+No treasure, no reaching towards objects, no fantasy elements, no readable text, no logos, no brand names, no personal information.
+```
+
+### Prompt 13: Notification Overload
+
+**Objective:** Use a close-up shot to emphasise constant interruptions and administrative pressure.
+
+**Prompt:**
+
+```text
+Vertical 9:16 cinematic macro shot of a smartphone on a busy Indian financial advisor's desk. The phone vibrates repeatedly as multiple generic notification banners rapidly stack up on the screen. A hand reaches towards the phone but more notifications keep appearing. Papers and client files slide into the frame. Cold teal-grey colour grading, dramatic office lighting, shallow depth of field, subtle handheld camera shake, photorealistic, tense and overwhelming atmosphere.
+
+No readable text, no logos, no recognizable app icons, no brand names, no personal information, no distorted hands or extra fingers.
+```
+
+### Prompt 14: The Organised Workspace
+
+**Objective:** Create a visual contrast with the opening scenes by showing a clean, calm and organised office environment.
+
+**Prompt:**
+
+```text
+Photorealistic cinematic vertical 9:16 shot of the same Indian financial advisor's office, the same desk now clean and organised, same coffee mug and wall clock, warm golden morning sunlight entering through the window, one computer monitor on the desk, calm and professional atmosphere, natural lighting, steady camera, realistic Indian office, no people, no readable text, no logos.
+```
+
+### Prompt 15: Meaningful Client Interaction
+
+**Objective:** End the visual narrative by showing the distributor focusing on the client relationship rather than being overwhelmed by administrative work.
+
+**Prompt:**
+
+```text
+Vertical 9:16 photorealistic cinematic video inside a modern Indian financial advisor's office. A professional Indian male mutual fund distributor in his early 30s sits across a desk from an Indian client in their 40s. They are calmly reviewing a portfolio together on a computer monitor. The distributor turns towards the client, listens attentively and smiles reassuringly. The client looks comfortable and engaged. The desk is neat, warm natural morning sunlight fills the room, soft golden colour grading, steady camera with a gentle cinematic push-in, authentic human interaction, understated premium corporate film aesthetic. No readable text, no logos, no visible financial information.
+```
+
+### Visual Direction and Consistency
+
+The five scenes follow a deliberate visual progression:
+
+| Scenes | Visual treatment | Narrative purpose |
+|---|---|---|
+| 11–13 | Cold, desaturated teal-grey tones; tense atmosphere | Establish workload, interruptions and distributor stress |
+| 14 | Warm golden sunlight; clean workspace | Signal a calmer, more organised environment |
+| 15 | Warm lighting; natural human interaction | Emphasise client relationships and the distributor's role |
+
+The visual transition supports Wylth's positioning as technology built to empower distributors, not replace them.
+
+### Prompt 16: Review the Final Reel
 
 Evaluate the assembled reel against the assignment requirements.
 
@@ -141,22 +194,19 @@ Check:
 - Whether the distributor's challenges are relatable.
 - Whether Wylth is introduced clearly.
 - Whether the visuals and voiceover are consistent.
-- Whether the reel fits the 30–45 second requirement.
+- Whether the reel fits the required 30–45 second duration (final reel: 35 seconds).
 - Whether any product claims are unsupported or misleading.
 
 Identify specific improvements rather than rewriting elements that already work.
 
----
-
 ## 5. Tools and Workflow
 
 The project involved:
-- AIS-OS as the architectural reference.
-- VS Code for editing project files.
-- Git and GitHub for version control and sharing.
-- OpenCode and DeepSeek for development assistance.
-- Claude Free for manually testing and refining selected project instructions and outputs.
-- Local Ollama models for experimentation.
-- AI video and image generation tools for reel production.
 
-**Transparency note:** The reconstructed prompts above document the major stages and intent of the workflow. They should not be interpreted as exact transcripts of every interaction with these tools.
+- **AIS-OS:** Architectural reference for the Second Brain.
+- **VS Code:** Editing and managing project files.
+- **Git and GitHub:** Version control and repository hosting.
+- **OpenCode and DeepSeek:** Development assistance.
+- **Claude Free:** Manually testing and refining selected project instructions and outputs.
+- **Ollama:** Local model experimentation.
+- **Google Flow:** Generating the visual video scenes for the reel.
